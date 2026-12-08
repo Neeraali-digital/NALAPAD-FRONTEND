@@ -56,18 +56,22 @@ export class FashionClub implements OnInit {
   ];
 
   private static readonly MILAN_2024_PHOTO_COUNT = 28;
+  private static readonly MILAN_2026_PHOTO_COUNT = 125;
   private static readonly CELEBRATION_PHOTOS_PER_YEAR = 2;
 
+  // Files are numbered with as many digits as the year's photo count (28 -> 01, 125 -> 001).
+  private static milanPhotoPaths(year: string, photoCount: number): string[] {
+    const numberWidth = String(photoCount).length;
+    return Array.from(
+      { length: photoCount },
+      (_, photoIndex) => `/clubs/milan-gallery/${year}/milan-${year}-${String(photoIndex + 1).padStart(numberWidth, '0')}.webp`
+    );
+  }
+
   milanEditions: MilanEdition[] = [
-    {
-      year: '2024',
-      photos: Array.from(
-        { length: FashionClub.MILAN_2024_PHOTO_COUNT },
-        (_, photoIndex) => `/clubs/milan-gallery/2024/milan-2024-${String(photoIndex + 1).padStart(2, '0')}.webp`
-      )
-    },
+    { year: '2024', photos: FashionClub.milanPhotoPaths('2024', FashionClub.MILAN_2024_PHOTO_COUNT) },
     { year: '2025', photos: [] },
-    { year: '2026', photos: [] }
+    { year: '2026', photos: FashionClub.milanPhotoPaths('2026', FashionClub.MILAN_2026_PHOTO_COUNT) }
   ];
 
   selectedYear = signal<string>(this.milanEditions.find(edition => edition.photos.length)?.year ?? this.milanEditions[0].year);
